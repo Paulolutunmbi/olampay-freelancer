@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import ClientReviews from "@/components/ClientReviews";
 
 const BRAND = "Olampay Visa Support";
 const WA = "https://wa.me/2348107862647";
@@ -77,7 +78,7 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section id="home" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1.15fr_0.85fr]">
+      <section id="home" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1fr_1fr]">
         <div>
           <p className="text-sm font-medium text-[#8A6A2A]">EB1A, O1, NIW and UK Global Talent profile building</p>
           <h1 className={`${disp} mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl`}>
@@ -91,8 +92,8 @@ export default function Home() {
             <a href={WA} className="rounded-full border border-[#10241E]/25 px-7 py-3.5 font-semibold transition hover:border-[#10241E]">Chat on WhatsApp</a>
           </div>
         </div>
-        <div className="relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
-          <Image src="/team/founder.jpg" alt={CONTACT.name} fill priority sizes="(min-width:1024px) 420px, 90vw" className="object-cover" />
+        <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
+          <Image src="/team/engineer.jpg" alt="Engineer at work" fill priority sizes="(min-width:1024px) 560px, 90vw" className="object-contain" />
         </div>
       </section>
 
@@ -128,14 +129,19 @@ export default function Home() {
 
       {/* ABOUT */}
       <section id="about" className="scroll-mt-20 border-t border-black/10">
-        <div className="mx-auto max-w-3xl px-5 py-24">
-          <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>About {BRAND}</h2>
-          <p className="mt-6 text-lg leading-relaxed text-[#3D524A]">
-            {BRAND} helps researchers, engineers, physicians and executives strategically build strong EB1A, O1 and NIW profiles. Our approach centres on genuine, well-documented achievement: we help you build a profile that reflects real recognition in your field.
-          </p>
-          <p className={`${disp} mt-8 text-xl font-semibold`}>{CONTACT.name}</p>
-          <p className="text-[#3D524A]">Lead Consultant</p>
-          <a href={CONTACT.linkedin} className="mt-3 inline-block font-medium text-[#0B4F3F] underline underline-offset-4">View LinkedIn profile</a>
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
+            <Image src="/team/founder.jpeg" alt={CONTACT.name} fill sizes="(min-width:1024px) 380px, 90vw" className="object-cover" />
+          </div>
+          <div>
+            <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>About {BRAND}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-[#3D524A]">
+              {BRAND} helps researchers, engineers, physicians and executives strategically build strong EB1A, O1 and NIW profiles. Our approach centres on genuine, well-documented achievement: we help you build a profile that reflects real recognition in your field.
+            </p>
+            <p className={`${disp} mt-8 text-xl font-semibold`}>{CONTACT.name}</p>
+            <p className="text-[#3D524A]">Lead Consultant</p>
+            <a href={CONTACT.linkedin} className="mt-3 inline-block font-medium text-[#0B4F3F] underline underline-offset-4">View LinkedIn profile</a>
+          </div>
         </div>
       </section>
 
@@ -143,15 +149,11 @@ export default function Home() {
       <section id="reviews" className="scroll-mt-20 bg-[#F4F6F4] py-24">
         <div className="mx-auto max-w-6xl px-5">
           <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>What our clients say</h2>
-          <p className="mt-4 text-lg text-[#3D524A]">Trusted by professionals in tech, research and healthcare. Swipe to browse.</p>
+          <p className="mt-4 text-lg text-[#3D524A]">Trusted by professionals in tech, research and healthcare. Select a review to enlarge it.</p>
           {reviews.length === 0 ? (
             <p className="mt-10 text-[#3D524A]">Add images to /public/reviews and they will appear here.</p>
           ) : (
-            <div className="mt-10 flex snap-x gap-5 overflow-x-auto pb-4">
-              {reviews.map((src, i) => (
-                <Image key={src} src={src} alt={`Client review ${i + 1}`} width={800} height={1000} className="h-auto w-72 shrink-0 snap-start rounded-xl md:w-80" />
-              ))}
-            </div>
+            <ClientReviews reviews={reviews} />
           )}
         </div>
       </section>
