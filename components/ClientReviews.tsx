@@ -11,9 +11,10 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const firstSetRef = useRef<HTMLDivElement>(null);
   const [selectedReview, setSelectedReview] = useState<number | null>(null);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (selectedReview !== null || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (selectedReview !== null || isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const scroller = scrollerRef.current;
     const firstSet = firstSetRef.current;
@@ -23,7 +24,7 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
     let previousTime = 0;
     const scroll = (time: number) => {
       if (previousTime) {
-        scroller.scrollLeft += (time - previousTime) * 0.025;
+        scroller.scrollLeft += (time - previousTime) * 0.04;
         const loopWidth = firstSet.offsetWidth + 20;
         if (loopWidth > 20 && scroller.scrollLeft >= loopWidth) {
           scroller.scrollLeft -= loopWidth;
@@ -35,7 +36,7 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
 
     frame = window.requestAnimationFrame(scroll);
     return () => window.cancelAnimationFrame(frame);
-  }, [selectedReview, reviews.length]);
+  }, [isPaused, selectedReview, reviews.length]);
 
   useEffect(() => {
     if (selectedReview === null) return;
@@ -54,9 +55,9 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
         tabIndex={isDuplicate ? -1 : undefined}
         aria-label={`View client review ${index + 1} full size`}
         onClick={() => setSelectedReview(index)}
-        className="relative h-[26rem] w-72 shrink-0 overflow-hidden rounded-xl bg-white shadow-sm md:w-80"
+        className="relative h-44 w-[min(85vw,48rem)] shrink-0 overflow-hidden rounded-2xl border border-[#E3DED5] bg-white shadow-sm md:h-56"
       >
-        <Image src={src} alt={`Client review ${index + 1}`} fill sizes="(min-width:768px) 320px, 288px" className="object-contain p-2" />
+        <Image src={src} alt={`Client review ${index + 1}`} fill sizes="(min-width:1280px) 768px, 85vw" className="object-contain p-2" />
       </button>
     ));
   }
@@ -67,6 +68,10 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
         ref={scrollerRef}
         className="mt-10 overflow-x-auto pb-4"
         aria-label="Client reviews"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onFocusCapture={() => setIsPaused(true)}
+        onBlurCapture={() => setIsPaused(false)}
       >
         <div className="flex w-max gap-5">
           <div ref={firstSetRef} className="flex shrink-0 gap-5">
@@ -93,12 +98,12 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
           >
             Close
           </button>
-          <div className="relative h-[78vh] max-h-[calc(100dvh-2rem)] w-full max-w-4xl" onClick={(event) => event.stopPropagation()}>
+          <div className="relative h-[88dvh] max-h-[calc(100dvh-2rem)] w-full max-w-6xl" onClick={(event) => event.stopPropagation()}>
             <Image
               src={reviews[selectedReview]}
               alt={`Client review ${selectedReview + 1}`}
               fill
-              sizes="(min-width:1024px) 896px, 100vw"
+              sizes="(min-width:1280px) 1152px, 100vw"
               className="object-contain"
             />
           </div>
