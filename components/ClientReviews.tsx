@@ -93,7 +93,7 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
           >
             Close
           </button>
-          <div className="relative h-[85vh] w-full max-w-4xl" onClick={(event) => event.stopPropagation()}>
+          <div className="relative h-[78vh] max-h-[calc(100dvh-2rem)] w-full max-w-4xl" onClick={(event) => event.stopPropagation()}>
             <Image
               src={reviews[selectedReview]}
               alt={`Client review ${selectedReview + 1}`}

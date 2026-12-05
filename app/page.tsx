@@ -67,13 +67,16 @@ export default function Home() {
       {/* NAV */}
       <header className="sticky top-0 z-30 border-b border-black/10 bg-white/90 backdrop-blur">
         <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <a href="#home" className={`${disp} text-xl font-semibold`}>{BRAND}</a>
+          <a href="#home" className={`${disp} text-base font-semibold sm:text-xl`}>{BRAND}</a>
           <ul className="hidden gap-8 text-sm md:flex">
             {[["about", "About"], ["services", "Services"], ["reviews", "Reviews"], ["faqs", "FAQs"], ["contact", "Contact"]].map(([id, l]) => (
               <li key={id}><a className="transition hover:text-[#0B4F3F]" href={`#${id}`}>{l}</a></li>
             ))}
           </ul>
-          <a href="#contact" className="rounded-full px-5 py-2 text-sm font-semibold text-white transition hover:opacity-90" style={{ background: GREEN }}>Book a free consultation</a>
+          <a href="#contact" aria-label="Book a free consultation" className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F] sm:px-5 sm:text-sm" style={{ background: GREEN }}>
+            <span className="sm:hidden">Free consultation</span>
+            <span className="hidden sm:inline">Book a free consultation</span>
+          </a>
         </nav>
       </header>
 
@@ -88,7 +91,7 @@ export default function Home() {
             We help researchers, engineers, physicians and executives pursue real publications, memberships, roles and recognition, then document them for their immigration attorney.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="rounded-full px-7 py-3.5 font-semibold text-white transition hover:opacity-90" style={{ background: GREEN }}>Book a free consultation</a>
+            <a href="#contact" className="inline-flex max-w-full items-center justify-center rounded-full px-5 py-3 text-center font-semibold leading-tight text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F] sm:px-7 sm:py-3.5" style={{ background: GREEN }}>Book a free consultation</a>
             <a href={WA} className="rounded-full border border-[#10241E]/25 px-7 py-3.5 font-semibold transition hover:border-[#10241E]">Chat on WhatsApp</a>
           </div>
         </div>
@@ -195,7 +198,7 @@ export default function Home() {
       <footer className="px-5 py-10 text-sm leading-relaxed text-white/60" style={{ background: "#0A1A15" }}>
         <div className="mx-auto max-w-6xl">
           <p className="max-w-4xl">
-            Olampay Visa Support provides informational and educational services only. We are not attorneys and do not offer legal advice or representation before U.S. immigration authorities. For legal guidance, consult a licensed immigration attorney. We do not guarantee the accuracy of the information provided or the outcome of any petition or application. Research drafts are AI-assisted and are not completed original research or a publication guarantee.
+            Olampay Visa Support provides informational and educational services only. We are not attorneys and do not offer legal advice or representation before U.S. immigration authorities. For legal guidance, consult a licensed immigration attorney. We do not guarantee the accuracy of the information provided or the outcome of any petition or application.
           </p>
           <p className="mt-4">© 2026 Olampay Visa Support</p>
         </div>
