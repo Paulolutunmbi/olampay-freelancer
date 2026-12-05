@@ -66,7 +66,7 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
     <>
       <div
         ref={scrollerRef}
-        className="mt-10 overflow-x-auto pb-4"
+        className="scrollbar-hidden mt-10 overflow-x-auto pb-4"
         aria-label="Client reviews"
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
