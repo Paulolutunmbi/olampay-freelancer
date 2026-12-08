@@ -1,42 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 type ClientReviewsProps = {
   reviews: string[];
 };
 
+const SECONDS_PER_IMAGE = 6;
+
 export default function ClientReviews({ reviews }: ClientReviewsProps) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const firstSetRef = useRef<HTMLDivElement>(null);
   const [selectedReview, setSelectedReview] = useState<number | null>(null);
-  const [isPaused, setIsPaused] = useState(false);
-
-  useEffect(() => {
-    if (selectedReview !== null || isPaused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const scroller = scrollerRef.current;
-    const firstSet = firstSetRef.current;
-    if (!scroller || !firstSet) return;
-
-    let frame = 0;
-    let previousTime = 0;
-    const scroll = (time: number) => {
-      if (previousTime) {
-        scroller.scrollLeft += (time - previousTime) * 0.04;
-        const loopWidth = firstSet.offsetWidth + 20;
-        if (loopWidth > 20 && scroller.scrollLeft >= loopWidth) {
-          scroller.scrollLeft -= loopWidth;
-        }
-      }
-      previousTime = time;
-      frame = window.requestAnimationFrame(scroll);
-    };
-
-    frame = window.requestAnimationFrame(scroll);
-    return () => window.cancelAnimationFrame(frame);
-  }, [isPaused, selectedReview, reviews.length]);
 
   useEffect(() => {
     if (selectedReview === null) return;
@@ -47,39 +21,47 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selectedReview]);
 
-  function renderReviews(isDuplicate = false) {
-    return reviews.map((src, index) => (
-      <button
-        key={`${isDuplicate ? "duplicate-" : ""}${src}`}
-        type="button"
-        tabIndex={isDuplicate ? -1 : undefined}
-        aria-label={`View client review ${index + 1} full size`}
-        onClick={() => setSelectedReview(index)}
-        className="relative h-44 w-[min(85vw,48rem)] shrink-0 overflow-hidden rounded-2xl border border-[#E3DED5] bg-white shadow-sm md:h-56"
+  // Each set carries its own trailing padding (pr-6) instead of relying on the track gap,
+  // so both halves of the track are exactly equal and translateX(-50%) has no jump.
+  function renderSet(isDuplicate: boolean) {
+    return (
+      <ul
+        aria-hidden={isDuplicate || undefined}
+        className={`flex shrink-0 gap-6 pr-6 ${isDuplicate ? "marquee-duplicate" : ""}`}
       >
-        <Image src={src} alt={`Client review ${index + 1}`} fill sizes="(min-width:1280px) 768px, 85vw" className="object-contain p-2" />
-      </button>
-    ));
+        {reviews.map((src, index) => (
+          <li key={src} className="shrink-0">
+            <button
+              type="button"
+              tabIndex={isDuplicate ? -1 : undefined}
+              aria-label={isDuplicate ? undefined : `View client review ${index + 1} full size`}
+              onClick={() => setSelectedReview(index)}
+              className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F]"
+            >
+              <Image
+                src={src}
+                alt={isDuplicate ? "" : `Client review ${index + 1}`}
+                width={0}
+                height={0}
+                sizes="(min-width:768px) 720px, 90vw"
+                className="h-80 w-auto max-w-none rounded-xl md:h-96"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+    );
   }
 
   return (
     <>
-      <div
-        ref={scrollerRef}
-        className="scrollbar-hidden mt-10 overflow-x-auto pb-4"
-        aria-label="Client reviews"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
-        onFocusCapture={() => setIsPaused(true)}
-        onBlurCapture={() => setIsPaused(false)}
-      >
-        <div className="flex w-max gap-5">
-          <div ref={firstSetRef} className="flex shrink-0 gap-5">
-            {renderReviews()}
-          </div>
-          <div aria-hidden="true" className="flex shrink-0 gap-5">
-            {renderReviews(true)}
-          </div>
+      <div className="marquee scrollbar-hidden mt-12" role="region" aria-label="Client reviews">
+        <div
+          className="marquee-track flex w-max"
+          style={{ "--marquee-duration": `${reviews.length * SECONDS_PER_IMAGE}s` } as CSSProperties}
+        >
+          {renderSet(false)}
+          {renderSet(true)}
         </div>
       </div>
       {selectedReview !== null && (
@@ -94,7 +76,7 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
             type="button"
             aria-label="Close enlarged review"
             onClick={() => setSelectedReview(null)}
-            className="absolute right-5 top-5 z-10 rounded-full bg-white px-4 py-2 font-semibold text-[#10241E]"
+            className="absolute right-5 top-5 z-10 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#10241E]"
           >
             Close
           </button>

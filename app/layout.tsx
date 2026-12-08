@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
-const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://olampayvisasupport.com"),
@@ -15,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable} scroll-smooth`}>
-      <body style={{ fontFamily: "var(--font-body), system-ui, sans-serif" }}>{children}</body>
+    <html lang="en" className={`${sans.variable} scroll-smooth`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

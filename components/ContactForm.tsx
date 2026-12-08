@@ -24,7 +24,7 @@ export default function ContactForm() {
   }
 
   const field =
-    "mt-1 w-full border-0 border-b border-white/30 bg-transparent px-0 py-2.5 text-white outline-none transition placeholder:text-white/40 focus:border-[#D9B46A]";
+    "mt-1 w-full border-0 border-b border-white/30 bg-transparent px-0 py-2.5 text-base text-white outline-none transition placeholder:text-white/40 focus:border-[#D9B46A]";
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
@@ -44,10 +44,10 @@ export default function ContactForm() {
         <textarea name="message" rows={3} required className={field} />
       </label>
       {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
-      <button className="rounded-full bg-[#D9B46A] px-7 py-3 font-semibold text-[#10241E] transition hover:bg-[#E6C57F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B46A]">
+      <button className="rounded-full bg-[#D9B46A] px-7 py-3.5 text-base font-semibold text-[#10241E] transition hover:bg-[#E6C57F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D9B46A]">
         Send on WhatsApp
       </button>
-      <p className="text-xs text-white/50">This opens WhatsApp with your message ready to send.</p>
+      <p className="text-sm text-white/50">This opens WhatsApp with your message ready to send.</p>
     </form>
   );
 }

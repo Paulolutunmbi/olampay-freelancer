@@ -13,7 +13,6 @@ const CONTACT = {
   linkedin: "https://www.linkedin.com/in/samuel-olayode-220475294",
   site: "olampayvisasupport.com",
 };
-const disp = "font-[family-name:var(--font-display)]";
 const GREEN = "#0B4F3F";
 const INK = "#10241E";
 
@@ -59,6 +58,16 @@ function getReviews() {
   }
 }
 
+// Shared layout and type scale, used by every section.
+const SECTION = "scroll-mt-24 py-20 md:py-28";
+const CONTAINER = "mx-auto max-w-6xl px-5 md:px-8";
+const H1 = "text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl";
+const H2 = "text-3xl font-bold leading-tight sm:text-4xl";
+const H3 = "text-xl font-semibold";
+const LEAD = "text-lg leading-relaxed text-[#3D524A]";
+const BODY = "text-base leading-relaxed text-[#3D524A]";
+const BTN = "inline-flex items-center justify-center rounded-full px-7 py-3.5 text-center text-base font-semibold leading-tight transition";
+
 export default function Home() {
   const reviews = getReviews();
 
@@ -66,14 +75,14 @@ export default function Home() {
     <main className="bg-white text-[#10241E] antialiased">
       {/* NAV */}
       <header className="sticky top-0 z-30 border-b border-black/10 bg-white/90 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <a href="#home" className={`${disp} text-base font-semibold sm:text-xl`}>{BRAND}</a>
+        <nav className={`${CONTAINER} flex items-center justify-between gap-4 py-4`}>
+          <a href="#home" className="text-base font-bold sm:text-xl">{BRAND}</a>
           <ul className="hidden gap-8 text-sm md:flex">
             {[["about", "About"], ["services", "Services"], ["reviews", "Reviews"], ["faqs", "FAQs"], ["contact", "Contact"]].map(([id, l]) => (
               <li key={id}><a className="transition hover:text-[#0B4F3F]" href={`#${id}`}>{l}</a></li>
             ))}
           </ul>
-          <a href="#contact" aria-label="Book a free consultation" className="shrink-0 whitespace-nowrap rounded-full px-3 py-2 text-xs font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F] sm:px-5 sm:text-sm" style={{ background: GREEN }}>
+          <a href="#contact" aria-label="Book a free consultation" className="shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F] sm:px-5" style={{ background: GREEN }}>
             <span className="sm:hidden">Free consultation</span>
             <span className="hidden sm:inline">Book a free consultation</span>
           </a>
@@ -81,35 +90,35 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section id="home" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:py-24 lg:grid-cols-[1fr_1fr]">
-        <div>
-          <p className="text-sm font-medium text-[#8A6A2A]">EB1A, O1, NIW and UK Global Talent profile building</p>
-          <h1 className={`${disp} mt-5 text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl`}>
-            Build the profile your petition can stand on.
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-[#3D524A]">
-            We help researchers, engineers, physicians and executives pursue real publications, memberships, roles and recognition, then document them for their immigration attorney.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href="#contact" className="inline-flex max-w-full items-center justify-center rounded-full px-5 py-3 text-center font-semibold leading-tight text-white transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F] sm:px-7 sm:py-3.5" style={{ background: GREEN }}>Book a free consultation</a>
-            <a href={WA} className="rounded-full border border-[#10241E]/25 px-7 py-3.5 font-semibold transition hover:border-[#10241E]">Chat on WhatsApp</a>
+      <section id="home" className={SECTION}>
+        <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-2`}>
+          <div>
+            <p className="text-sm font-semibold text-[#8A6A2A]">EB1A, O1, NIW and UK Global Talent profile building</p>
+            <h1 className={`${H1} mt-4`}>Build the profile your petition can stand on.</h1>
+            <p className={`${LEAD} mt-4 max-w-xl`}>
+              We help researchers, engineers, physicians and executives pursue real publications, memberships, roles and recognition, then document them for their immigration attorney.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a href="#contact" className={`${BTN} text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F]`} style={{ background: GREEN }}>Book a free consultation</a>
+              <a href={WA} className={`${BTN} border border-[#10241E]/25 hover:border-[#10241E]`}>Chat on WhatsApp</a>
+            </div>
           </div>
-        </div>
-        <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
-          <Image src="/team/engineer.jpg" alt="Engineer at work" fill priority sizes="(min-width:1024px) 560px, 90vw" className="object-contain" />
+          <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
+            <Image src="/team/engineer.jpg" alt="Engineer at work" fill priority sizes="(min-width:1024px) 560px, 90vw" className="object-contain" />
+          </div>
         </div>
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="scroll-mt-20 bg-[#F4F6F4] py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className={`${disp} max-w-2xl text-3xl font-semibold sm:text-4xl`}>How we help you build a stronger profile</h2>
-          <p className="mt-4 max-w-xl text-lg text-[#3D524A]">Every service supports real work you have done or will do.</p>
-          <div className="mt-14 grid gap-x-14 sm:grid-cols-2">
+      <section id="services" className={`${SECTION} bg-[#F4F6F4]`}>
+        <div className={CONTAINER}>
+          <h2 className={`${H2} max-w-2xl`}>How we help you build a stronger profile</h2>
+          <p className={`${LEAD} mt-4 max-w-xl`}>Every service supports real work you have done or will do.</p>
+          <div className="mt-12 grid gap-x-10 sm:grid-cols-2">
             {services.map(([t, d]) => (
               <div key={t} className="border-t border-[#10241E]/20 py-6">
-                <h3 className={`${disp} text-xl font-semibold`}>{t}</h3>
-                <p className="mt-2 leading-relaxed text-[#3D524A]">{d}</p>
+                <h3 className={H3}>{t}</h3>
+                <p className={`${BODY} mt-2`}>{d}</p>
               </div>
             ))}
           </div>
@@ -117,77 +126,80 @@ export default function Home() {
       </section>
 
       {/* PROCESS */}
-      <section className="mx-auto max-w-6xl px-5 py-24">
-        <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>How we work</h2>
-        <ol className="mt-12 grid gap-10 md:grid-cols-3">
-          {steps.map(([t, d], i) => (
-            <li key={t}>
-              <span className={`${disp} text-6xl text-[#B8893B]`}>{i + 1}</span>
-              <h3 className="mt-3 text-xl font-semibold">{t}</h3>
-              <p className="mt-2 leading-relaxed text-[#3D524A]">{d}</p>
-            </li>
-          ))}
-        </ol>
+      <section className={SECTION}>
+        <div className={CONTAINER}>
+          <h2 className={H2}>How we work</h2>
+          <ol className="mt-12 grid gap-10 md:grid-cols-3">
+            {steps.map(([t, d], i) => (
+              <li key={t}>
+                <span className={`${H2} block text-[#B8893B]`}>{i + 1}</span>
+                <h3 className={`${H3} mt-4`}>{t}</h3>
+                <p className={`${BODY} mt-2`}>{d}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="scroll-mt-20 border-t border-black/10">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 lg:grid-cols-[0.8fr_1.2fr]">
+      <section id="about" className={`${SECTION} border-t border-black/10`}>
+        <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
             <Image src="/team/founder.jpeg" alt={CONTACT.name} fill sizes="(min-width:1024px) 380px, 90vw" className="object-cover" />
           </div>
           <div>
-            <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>About {BRAND}</h2>
-            <p className="mt-6 text-lg leading-relaxed text-[#3D524A]">
+            <h2 className={H2}>About {BRAND}</h2>
+            <p className={`${LEAD} mt-4`}>
               {BRAND} helps researchers, engineers, physicians and executives strategically build strong EB1A, O1 and NIW profiles. Our approach centres on genuine, well-documented achievement: we help you build a profile that reflects real recognition in your field.
             </p>
-            <p className={`${disp} mt-8 text-xl font-semibold`}>{CONTACT.name}</p>
-            <p className="text-[#3D524A]">Lead Consultant</p>
-            <a href={CONTACT.linkedin} className="mt-3 inline-block font-medium text-[#0B4F3F] underline underline-offset-4">View LinkedIn profile</a>
+            <p className={`${H3} mt-8`}>{CONTACT.name}</p>
+            <p className={BODY}>Lead Consultant</p>
+            <a href={CONTACT.linkedin} className="mt-4 inline-block text-base font-semibold text-[#0B4F3F] underline underline-offset-4">View LinkedIn profile</a>
           </div>
         </div>
       </section>
 
       {/* REVIEWS */}
-      <section id="reviews" className="scroll-mt-20 bg-[#F4F6F4] py-24">
-        <div className="mx-auto max-w-6xl px-5">
-          <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>What our clients say</h2>
-          <p className="mt-4 text-lg text-[#3D524A]">Trusted by professionals in tech, research and healthcare. Select a review to enlarge it.</p>
-          {reviews.length === 0 ? (
-            <p className="mt-10 text-[#3D524A]">Add images to /public/reviews and they will appear here.</p>
-          ) : (
-            <ClientReviews reviews={reviews} />
+      <section id="reviews" className={`${SECTION} bg-[#F4F6F4]`}>
+        <div className={CONTAINER}>
+          <h2 className={H2}>What our clients say</h2>
+          <p className={`${LEAD} mt-4`}>Trusted by professionals in tech, research and healthcare. Select a review to enlarge it.</p>
+          {reviews.length === 0 && (
+            <p className={`${BODY} mt-12`}>Add images to /public/reviews and they will appear here.</p>
           )}
         </div>
+        {reviews.length > 0 && <ClientReviews reviews={reviews} />}
       </section>
 
       {/* FAQ */}
-      <section id="faqs" className="scroll-mt-20 mx-auto max-w-3xl px-5 py-24">
-        <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>Frequently asked questions</h2>
-        <div className="mt-10 border-b border-[#10241E]/20">
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group border-t border-[#10241E]/20 py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between text-lg font-semibold">
-                {q}
-                <span className="ml-4 text-2xl leading-none text-[#B8893B] transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="mt-3 leading-relaxed text-[#3D524A]">{a}</p>
-            </details>
-          ))}
+      <section id="faqs" className={SECTION}>
+        <div className={CONTAINER}>
+          <h2 className={H2}>Frequently asked questions</h2>
+          <div className="mt-12 max-w-3xl border-b border-[#10241E]/20">
+            {faqs.map(([q, a]) => (
+              <details key={q} className="group border-t border-[#10241E]/20 py-6">
+                <summary className={`${H3} flex cursor-pointer list-none items-center justify-between gap-4`}>
+                  {q}
+                  <span aria-hidden className="text-3xl font-bold leading-none text-[#B8893B] transition group-open:rotate-45">+</span>
+                </summary>
+                <p className={`${BODY} mt-4`}>{a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="scroll-mt-20 py-24 text-white" style={{ background: INK }}>
-        <div className="mx-auto grid max-w-6xl gap-14 px-5 lg:grid-cols-2">
+      <section id="contact" className={`${SECTION} text-white`} style={{ background: INK }}>
+        <div className={`${CONTAINER} grid gap-10 lg:grid-cols-2`}>
           <div>
-            <h2 className={`${disp} text-3xl font-semibold sm:text-4xl`}>Let&apos;s look at your profile</h2>
-            <p className="mt-4 max-w-md text-lg text-white/70">Tell us your background and target visa category. We reply on WhatsApp.</p>
-            <dl className="mt-10 space-y-5">
-              <div><dt className="text-sm text-white/50">WhatsApp</dt><dd><a className="font-medium hover:text-[#D9B46A]" href={WA}>{CONTACT.phone}</a></dd></div>
-              <div><dt className="text-sm text-white/50">Email</dt><dd><a className="font-medium hover:text-[#D9B46A]" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
-              <div><dt className="text-sm text-white/50">LinkedIn</dt><dd><a className="font-medium hover:text-[#D9B46A]" href={CONTACT.linkedin}>{CONTACT.name}</a></dd></div>
-              <div><dt className="text-sm text-white/50">Website</dt><dd className="font-medium">{CONTACT.site}</dd></div>
+            <h2 className={H2}>Let&apos;s look at your profile</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed text-white/70">Tell us your background and target visa category. We reply on WhatsApp.</p>
+            <dl className="mt-12 space-y-6">
+              <div><dt className="text-sm text-white/50">WhatsApp</dt><dd><a className="text-base font-semibold hover:text-[#D9B46A]" href={WA}>{CONTACT.phone}</a></dd></div>
+              <div><dt className="text-sm text-white/50">Email</dt><dd><a className="break-all text-base font-semibold hover:text-[#D9B46A]" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+              <div><dt className="text-sm text-white/50">LinkedIn</dt><dd><a className="text-base font-semibold hover:text-[#D9B46A]" href={CONTACT.linkedin}>{CONTACT.name}</a></dd></div>
+              <div><dt className="text-sm text-white/50">Website</dt><dd className="text-base font-semibold">{CONTACT.site}</dd></div>
             </dl>
           </div>
           <ContactForm />
@@ -195,8 +207,8 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="px-5 py-10 text-sm leading-relaxed text-white/60" style={{ background: "#0A1A15" }}>
-        <div className="mx-auto max-w-6xl">
+      <footer className="py-10 text-sm leading-relaxed text-white/60" style={{ background: "#0A1A15" }}>
+        <div className={CONTAINER}>
           <p className="max-w-4xl">
             Olampay Visa Support provides informational and educational services only. We are not attorneys and do not offer legal advice or representation before U.S. immigration authorities. For legal guidance, consult a licensed immigration attorney. We do not guarantee the accuracy of the information provided or the outcome of any petition or application.
           </p>
