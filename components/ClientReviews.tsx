@@ -7,7 +7,7 @@ type ClientReviewsProps = {
   reviews: string[];
 };
 
-const SECONDS_PER_IMAGE = 6;
+const SECONDS_PER_IMAGE = 15;
 
 export default function ClientReviews({ reviews }: ClientReviewsProps) {
   const [selectedReview, setSelectedReview] = useState<number | null>(null);
@@ -21,13 +21,13 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
     return () => window.removeEventListener("keydown", closeOnEscape);
   }, [selectedReview]);
 
-  // Each set carries its own trailing padding (pr-6) instead of relying on the track gap,
+  // Each set carries its own trailing padding (pr-8) instead of relying on the track gap,
   // so both halves of the track are exactly equal and translateX(-50%) has no jump.
   function renderSet(isDuplicate: boolean) {
     return (
       <ul
         aria-hidden={isDuplicate || undefined}
-        className={`flex shrink-0 gap-6 pr-6 ${isDuplicate ? "marquee-duplicate" : ""}`}
+        className={`flex shrink-0 gap-8 pr-8 ${isDuplicate ? "marquee-duplicate" : ""}`}
       >
         {reviews.map((src, index) => (
           <li key={src} className="shrink-0">
@@ -36,15 +36,15 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
               tabIndex={isDuplicate ? -1 : undefined}
               aria-label={isDuplicate ? undefined : `View client review ${index + 1} full size`}
               onClick={() => setSelectedReview(index)}
-              className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F]"
+              className="block rounded-2xl bg-white p-3 shadow-sm ring-1 ring-black/5 transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F]"
             >
               <Image
                 src={src}
                 alt={isDuplicate ? "" : `Client review ${index + 1}`}
                 width={0}
                 height={0}
-                sizes="(min-width:768px) 720px, 90vw"
-                className="h-80 w-auto max-w-none rounded-xl md:h-96"
+                sizes="(min-width:768px) 420px, 70vw"
+                className="h-52 w-auto max-w-none rounded-xl sm:h-60 md:h-64"
               />
             </button>
           </li>
@@ -55,7 +55,7 @@ export default function ClientReviews({ reviews }: ClientReviewsProps) {
 
   return (
     <>
-      <div className="marquee scrollbar-hidden mt-12" role="region" aria-label="Client reviews">
+      <div className="marquee scrollbar-hidden mt-14 py-2" role="region" aria-label="Client reviews">
         <div
           className="marquee-track flex w-max"
           style={{ "--marquee-duration": `${reviews.length * SECONDS_PER_IMAGE}s` } as CSSProperties}

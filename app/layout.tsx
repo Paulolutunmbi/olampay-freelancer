@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Olampay Visa Support | EB1A, O1 and NIW profile building",
   description:
     "We help researchers, engineers, physicians and executives build and document real academic impact, recognition and visibility for EB1A, O1 and NIW petitions.",
+  icons: { icon: "/logo.svg" },
   openGraph: { title: "Olampay Visa Support", url: "https://olampayvisasupport.com", type: "website" },
 };
 

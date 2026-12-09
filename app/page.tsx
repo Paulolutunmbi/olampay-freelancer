@@ -76,7 +76,10 @@ export default function Home() {
       {/* NAV */}
       <header className="sticky top-0 z-30 border-b border-black/10 bg-white/90 backdrop-blur">
         <nav className={`${CONTAINER} flex items-center justify-between gap-4 py-4`}>
-          <a href="#home" className="text-base font-bold sm:text-xl">{BRAND}</a>
+          <a href="#home" className="flex items-center gap-2.5 text-base font-bold sm:text-xl">
+            <Image src="/logo.svg" alt="" width={36} height={36} className="h-8 w-8 sm:h-9 sm:w-9" priority />
+            {BRAND}
+          </a>
           <ul className="hidden gap-8 text-sm md:flex">
             {[["about", "About"], ["services", "Services"], ["reviews", "Reviews"], ["faqs", "FAQs"], ["contact", "Contact"]].map(([id, l]) => (
               <li key={id}><a className="transition hover:text-[#0B4F3F]" href={`#${id}`}>{l}</a></li>
@@ -93,19 +96,40 @@ export default function Home() {
       <section id="home" className={SECTION}>
         <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-2`}>
           <div>
-            <p className="text-sm font-semibold text-[#8A6A2A]">EB1A, O1, NIW and UK Global Talent profile building</p>
-            <h1 className={`${H1} mt-4`}>Build the profile your petition can stand on.</h1>
-            <p className={`${LEAD} mt-4 max-w-xl`}>
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#B8893B]/30 bg-[#FBF6EC] px-4 py-2 text-sm font-semibold tracking-wide text-[#8A6A2A]">
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[#B8893B]" />
+              EB1A · O1 · NIW · UK Global Talent
+            </p>
+            <h1 className={`${H1} mt-6`}>Build the profile your petition can stand on.</h1>
+            <p className={`${LEAD} mt-6 max-w-xl`}>
               We help researchers, engineers, physicians and executives pursue real publications, memberships, roles and recognition, then document them for their immigration attorney.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href="#contact" className={`${BTN} text-white hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B4F3F]`} style={{ background: GREEN }}>Book a free consultation</a>
               <a href={WA} className={`${BTN} border border-[#10241E]/25 hover:border-[#10241E]`}>Chat on WhatsApp</a>
             </div>
+            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-[#10241E]/15 pt-8">
+              {[["4", "Visa pathways"], ["12", "Support services"], ["3", "Step process"]].map(([n, l]) => (
+                <div key={l} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-sm text-[#3D524A]">{l}</dt>
+                  <dd className="text-3xl font-bold text-[#0B4F3F] sm:text-4xl">{n}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
-            <Image src="/team/engineer.jpg" alt="Engineer at work" fill priority sizes="(min-width:1024px) 560px, 90vw" className="object-contain" />
+          <div className="relative">
+            <div aria-hidden className="absolute -right-4 -top-4 h-full w-full rounded-[2rem] bg-[#0B4F3F]/10" />
+            <div className="relative mx-auto aspect-video w-full overflow-hidden rounded-[2rem] bg-[#E7ECE9] shadow-xl shadow-[#0B4F3F]/10">
+              <Image src="/team/engineer.jpg" alt="Engineer at work" fill priority sizes="(min-width:1024px) 560px, 90vw" className="object-contain" />
+            </div>
           </div>
+        </div>
+        <div className={`${CONTAINER} mt-16`}>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {["Researchers", "Engineers", "Physicians", "Executives", "Founders", "Academics"].map((t) => (
+              <li key={t} className="rounded-full border border-[#10241E]/15 bg-white px-5 py-2 text-sm font-medium text-[#3D524A]">{t}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -114,13 +138,21 @@ export default function Home() {
         <div className={CONTAINER}>
           <h2 className={`${H2} max-w-2xl`}>How we help you build a stronger profile</h2>
           <p className={`${LEAD} mt-4 max-w-xl`}>Every service supports real work you have done or will do.</p>
-          <div className="mt-12 grid gap-x-10 sm:grid-cols-2">
-            {services.map(([t, d]) => (
-              <div key={t} className="border-t border-[#10241E]/20 py-6">
-                <h3 className={H3}>{t}</h3>
-                <p className={`${BODY} mt-2`}>{d}</p>
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map(([t, d], i) => (
+              <div key={t} className="rounded-2xl border border-[#10241E]/10 bg-white p-7 transition hover:-translate-y-1 hover:border-[#0B4F3F]/30 hover:shadow-lg hover:shadow-[#0B4F3F]/5">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#E7F0EC] text-sm font-bold text-[#0B4F3F]">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={`${H3} mt-5`}>{t}</h3>
+                <p className={`${BODY} mt-3`}>{d}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-14 flex flex-col items-start justify-between gap-6 rounded-3xl p-8 text-white sm:flex-row sm:items-center md:p-10" style={{ background: GREEN }}>
+            <div>
+              <p className="text-2xl font-bold">Not sure where to start?</p>
+              <p className="mt-2 text-white/75">We will review your background and tell you where to focus first.</p>
+            </div>
+            <a href="#contact" className={`${BTN} shrink-0 bg-white text-[#0B4F3F] hover:bg-[#FBF6EC]`}>Book a free assessment</a>
           </div>
         </div>
       </section>
@@ -129,12 +161,13 @@ export default function Home() {
       <section className={SECTION}>
         <div className={CONTAINER}>
           <h2 className={H2}>How we work</h2>
-          <ol className="mt-12 grid gap-10 md:grid-cols-3">
+          <p className={`${LEAD} mt-4 max-w-xl`}>A clear path from first conversation to an organised evidence file.</p>
+          <ol className="mt-14 grid gap-6 md:grid-cols-3">
             {steps.map(([t, d], i) => (
-              <li key={t}>
-                <span className={`${H2} block text-[#B8893B]`}>{i + 1}</span>
-                <h3 className={`${H3} mt-4`}>{t}</h3>
-                <p className={`${BODY} mt-2`}>{d}</p>
+              <li key={t} className="rounded-2xl bg-[#FBF6EC] p-8">
+                <span className="block text-5xl font-bold text-[#B8893B]/70">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className={`${H3} mt-6`}>{t}</h3>
+                <p className={`${BODY} mt-3`}>{d}</p>
               </li>
             ))}
           </ol>
@@ -143,18 +176,23 @@ export default function Home() {
 
       {/* ABOUT */}
       <section id="about" className={`${SECTION} border-t border-black/10`}>
-        <div className={`${CONTAINER} grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr]`}>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] bg-[#E7ECE9]">
+        <div className={`${CONTAINER} grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16`}>
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem] bg-[#E7ECE9] shadow-xl shadow-[#0B4F3F]/10">
             <Image src="/team/founder.jpeg" alt={CONTACT.name} fill sizes="(min-width:1024px) 380px, 90vw" className="object-cover" />
           </div>
           <div>
-            <h2 className={H2}>About {BRAND}</h2>
-            <p className={`${LEAD} mt-4`}>
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#8A6A2A]">About us</p>
+            <h2 className={`${H2} mt-3`}>About {BRAND}</h2>
+            <p className={`${LEAD} mt-5`}>
               {BRAND} helps researchers, engineers, physicians and executives strategically build strong EB1A, O1 and NIW profiles. Our approach centres on genuine, well-documented achievement: we help you build a profile that reflects real recognition in your field.
             </p>
-            <p className={`${H3} mt-8`}>{CONTACT.name}</p>
-            <p className={BODY}>Lead Consultant</p>
-            <a href={CONTACT.linkedin} className="mt-4 inline-block text-base font-semibold text-[#0B4F3F] underline underline-offset-4">View LinkedIn profile</a>
+            <div className="mt-8 flex flex-col gap-5 rounded-2xl border border-[#10241E]/10 bg-[#F4F6F4] p-6 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className={H3}>{CONTACT.name}</p>
+                <p className={`${BODY} mt-1`}>Lead Consultant</p>
+              </div>
+              <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className={`${BTN} shrink-0 border border-[#0B4F3F]/30 px-5 py-2.5 text-sm text-[#0B4F3F] hover:bg-[#0B4F3F] hover:text-white`}>View LinkedIn profile</a>
+            </div>
           </div>
         </div>
       </section>
@@ -163,7 +201,7 @@ export default function Home() {
       <section id="reviews" className={`${SECTION} bg-[#F4F6F4]`}>
         <div className={CONTAINER}>
           <h2 className={H2}>What our clients say</h2>
-          <p className={`${LEAD} mt-4`}>Trusted by professionals in tech, research and healthcare. Select a review to enlarge it.</p>
+          <p className={`${LEAD} mt-4 max-w-2xl`}>Trusted by professionals in tech, research and healthcare. Select a review to enlarge it.</p>
           {reviews.length === 0 && (
             <p className={`${BODY} mt-12`}>Add images to /public/reviews and they will appear here.</p>
           )}
@@ -212,7 +250,7 @@ export default function Home() {
           <p className="max-w-4xl">
             Olampay Visa Support provides informational and educational services only. We are not attorneys and do not offer legal advice or representation before U.S. immigration authorities. For legal guidance, consult a licensed immigration attorney. We do not guarantee the accuracy of the information provided or the outcome of any petition or application.
           </p>
-          <p className="mt-4">© 2026 Olampay Visa Support</p>
+          <p className="mt-6 flex items-center gap-2"><Image src="/logo.svg" alt="" width={24} height={24} />© 2026 Olampay Visa Support</p>
         </div>
       </footer>
 
